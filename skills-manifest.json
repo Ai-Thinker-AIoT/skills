@@ -21,6 +21,11 @@
       "files": 1,
       "size": 6887
     },
+    "ai-wb2-uart-ota": {
+      "hash": "5ebc91810be4fbebf5de6ee04f7c86e4d415394df3ff1013a79f3c8cd143bbc5",
+      "files": 1,
+      "size": 9126
+    },
     "board-pins": {
       "hash": "2416b7b0299cfa2b42cd271a2809d748ff59569135bf8fa5f7d457a4ae1d5e56",
       "files": 50,
@@ -57,9 +62,9 @@
       "size": 22492
     },
     "module-selector": {
-      "hash": "46d33f20c2e71e561b071603cf4518da8b7db55d2cc711d7c2badd577903026c",
+      "hash": "8e496096e932a2d68ea7eabca0840b9e21ce35bf2de6958e5b897792d5ddb6d1",
       "files": 6,
-      "size": 28883
+      "size": 49141
     },
     "ota-generator": {
       "hash": "4a10aa590c081544cca42561b43d271463b6b66e5ce8b8baa6d246777a7e2834",

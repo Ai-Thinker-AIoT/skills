@@ -74,6 +74,7 @@ ln -s $(pwd)/skills/ai-thinker-c-coding-standard ~/.claude/skills/ai-thinker-c-c
 | [add-skills](./skills/add-skills) | Guide for adding new skills to this repo |
 | [ota-generator](./skills/ota-generator) | Ai-Thinker embedded product OTA firmware generator |
 | [cmw-wlan-test](./skills/cmw-wlan-test) | WLAN signaling test SOP for CMW-500 + AmebaDplus (TX power/EVM/RX sensitivity) |
+| [ai-wb2-uart-ota](./skills/ai-wb2-uart-ota) | Ai-WB2 (BL602) wired UART `make ota` upgrade guide (key-free bank switching, whole-image MD5 verified) |
 
 ### ai-thinker-c-coding-standard
 
@@ -212,6 +213,15 @@ WLAN signaling-based measurement SOP for the R&S CMW-500 + Realtek AmebaDplus be
 - Running TX power / EVM / RX-sensitivity measurements
 - 802.11a/b/g/n signaling tests
 - Full compliance test runs and report generation
+
+### ai-wb2-uart-ota
+
+Ai-WB2 (BL602) wired UART upgrade guide for `make ota` — no button presses and no BOOT pin: the PC writes the FW partition image over UART0 into the **inactive bank**, then the bank is switched and the board resets once the whole-image MD5 check passes. Covers prerequisite-by-prerequisite verification, commands and overridable variables, self-proving success criteria (plus a counter-example), and field-tested pitfalls such as a monopolized serial port, `-jN` build breakage, shared image caching, and the 5 s release window after a failure.
+
+**Use cases:**
+- Running `make ota` / wired UART firmware upgrades (no button presses)
+- Diagnosing OTA handshake failures or anomalies after an upgrade
+- Telling `make ota` / `make flash` / wireless OTA apart
 
 ## Repository Structure
 

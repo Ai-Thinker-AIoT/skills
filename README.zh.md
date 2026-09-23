@@ -71,7 +71,9 @@ ln -s $(pwd)/skills/ai-thinker-c-coding-standard ~/.claude/skills/ai-thinker-c-c
 | [add-scbb-module](./skills/add-scbb-module) | 向 SCBB 库添加新模块 |
 | [add-skills](./skills/add-skills) | 向本仓库添加新 skill 的指南 |
 | [ai-thinker-bl-coredump-skill](./skills/ai-thinker-bl-coredump-skill) | Ai-Thinker 博流（BL 系列）模组 coredump 崩溃调试（crash log 解析 + GDB RSP + task_dump） |
+| [board-pins](./skills/board-pins) | 安信可开发板引脚配置查询（引脚图、管脚功能、复用/冲突、逐板 references） |
 | [cmw-wlan-test](./skills/cmw-wlan-test) | CMW-500 WLAN 信令测试 SOP（TX 功率/EVM/RX 灵敏度） |
+| [ai-wb2-uart-ota](./skills/ai-wb2-uart-ota) | Ai-WB2 有线 UART 串口 OTA（`make ota`，免按键切 bank，整包 MD5 校验） |
 
 ### ai-thinker-c-coding-standard
 
@@ -90,6 +92,20 @@ ln -s $(pwd)/skills/ai-thinker-c-coding-standard ~/.claude/skills/ai-thinker-c-c
 - 分析 crash log 与 coredump 文件（串口 log 或 flash 读出的 crash.bin）
 - 恢复崩溃任务调用栈、寄存器与内存现场
 - 用 task_dump / task_list_ready / task_list_wait 进行 GDB 调试
+
+### board-pins
+
+安信可开发板引脚配置查询。当用户询问某块开发板的哪个引脚 / GPIO 接什么、需要引脚图或管脚定义表，或要检查引脚复用与冲突时使用。每块开发板的数据以一份 reference 文档存放于 `references/` 下。
+
+**使用场景：**
+- 查询开发板管脚定义表（引脚 → 功能）
+- 为外设寻找可用引脚（功能 → 引脚：GPIO/SPI/IIC/ADC/PWM/UART）
+- 检查引脚复用 / 冲突，以及必须避开的默认 NC 或与 Flash 共用的引脚
+- 电源引脚（3V3/5V/GND）、默认串口（TX/RX）、LED 与按键
+
+当前支持的开发板（`references/` 下每板一份文件；完整目录与规格书链接见 [`references/kit-boards-index.md`](./skills/board-pins/references/kit-boards-index.md)）：
+- `Ai-WB2-12F-Kit`（已人工核对）
+- 其余全部 `-Kit` 开发板（Ai-M6x/Ai-WBx/BWx/TG、PB/TB、Ai-BS21/Ai-WS1、LoRa/Ra-08、Rd-60/Rd-Kit、BU03/04/NodeMCU-BU01、VC-01/02、GP-01/02、EC-01/01F/01G）——由官方规格书自动解析；**接线前请对照规格书核实**。
 
 ### embedded-code-review
 
@@ -192,6 +208,15 @@ OTA 固件生成器。支持模式A（添加MD5包头）和模式B（从源码�
 - 执行 TX 功率 / EVM / RX 灵敏度测量
 - 802.11a/b/g/n 信令测试
 - 完整合规测试与报告生成
+
+### ai-wb2-uart-ota
+
+用 `make ota` 给 Ai-WB2（BL602）做有线 UART 串口升级 —— 免按键、免 BOOT 引脚：PC 通过 UART0 把 FW 分区镜像写进**非活动 bank**，整包 MD5 校验通过后切 bank 复位。含运行条件逐条核对、命令与可覆盖变量、可自证的判据与反例自证，以及实测踩过的坑（串口被抢、`-jN`、共享镜像缓存、失败后 5 s 归还窗口）。
+
+**使用场景：**
+- 执行 `make ota` / 串口升级固件（不用按键）
+- 排查 OTA 握手失败或升级后异常
+- 区分 `make ota` / `make flash` / 无线 OTA
 
 ## 仓库结构
 
