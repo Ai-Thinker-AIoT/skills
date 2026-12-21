@@ -86,7 +86,7 @@ int ch224_get_status(void)
 ## 3. 格式
 
 - 4 空格缩进，禁止 Tab
-- 一​行一语句；`if/for/while` 即使一行也加 `{}`
+- 一行一语句；`if/for/while` 即使一行也加 `{}`
 - **大括号风格：K&R 风格**，即 `{` 跟在语句同行，`}` 单独一行：
   ```c
   if (condition) {
