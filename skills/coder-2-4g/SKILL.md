@@ -1,9 +1,9 @@
 ---
-name: coder-2.4g
+name: coder-2-4g
 description: Ai-Thinker 2.4G module driver development and troubleshooting guide (SI24R1, BK2425, CI24R1, NRF24L01+). Use when analyzing or porting customer 2.4G projects, reviewing RF register configuration, debugging no TX/RX, MAX_RT, IRQ hang, address mismatch, payload mismatch, power/rate mismatch, CW/MOD certification issues, or adapting NF-01/02/03/04/05 module firmware on STM32/AI8051U/STC15/other MCU. 适用于安信可 2.4G 系列模组（SI24R1/BK2425/CI24R1/NRF24L01+）客户代码排查、驱动移植、寄存器参数对齐、收发/中断/认证测试问题定位。
 metadata:
   version: "1.0"
-  domain: coder-2.4g
+  domain: coder-2-4g
   owner: ai-thinker
   last_verified: "2026-12-30"
 ---
